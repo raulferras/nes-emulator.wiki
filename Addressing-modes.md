@@ -1,8 +1,9 @@
-
+The 6502 processor provides several ways in which memory locations can be addressed. Some instructions support several different modes while others may only support one. In addition the two index registers can not always be used interchangeably. This lack of orthogonality in the instruction set is one of the features that makes the 6502 trickier to program well.
 
 **Sources**:
 - [Official 6502 datasheet](http://archive.6502.org/datasheets/rockwell_r650x_r651x.pdf)
 - [Nesdev wiki](http://wiki.nesdev.com/w/index.php/CPU_addressing_modes)
+- [http://obelisk.me.uk/6502/addressing.html](http://obelisk.me.uk/6502/addressing.html)
 
 ## Accumulator
 This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
