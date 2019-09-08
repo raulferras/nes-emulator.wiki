@@ -1,9 +1,15 @@
-The 6502 processor provides several ways in which memory locations can be addressed. Some instructions support several different modes while others may only support one. In addition the two index registers can not always be used interchangeably. This lack of orthogonality in the instruction set is one of the features that makes the 6502 trickier to program well.
+The 6502 processor provides several ways in which the data used by an instruction is accessed.   
+
+Some instructions support several different modes while others may only support one.  
+Following is a description of the 13 different addressing modes existing in this CPU.  
 
 **Sources**:
 - [Official 6502 datasheet](http://archive.6502.org/datasheets/rockwell_r650x_r651x.pdf)
 - [Nesdev wiki](http://wiki.nesdev.com/w/index.php/CPU_addressing_modes)
 - [http://obelisk.me.uk/6502/addressing.html](http://obelisk.me.uk/6502/addressing.html)
+
+**Notes** 
+- I will use the mode names refered in the official datasheet. Some sites use different names for some modes (PreIndexed and PostIndexed for `Indexed Indirect` and `Indirect Indexed` respectivelly), some don't directly describe `Indexed Zero Page X/Y`, ... 
 
 ## Accumulator
 This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
@@ -21,7 +27,7 @@ while the third byte specifies the eight high order bits.
 ## ZeroPage
 Capable of addressing the first 256 bytes of the CPU's memory map.
 
-## ZeroPage X/Y
+## Indexed ZeroPage X/Y
 The effective address is calculated by adding the second byte to the contents of the index register.
 The content of the second byte references a location in page zero. Additionally, no carry is added
 to the high order eight bits of memory and crossing of page boundaries does not occur.
@@ -48,7 +54,7 @@ The contents of the fully specified memory location are the low order byte of th
 The next memory location contains the igh order byte of the effective address which is loaded into the
 sixteen bits of the program counter.
 
-## PreIndexedIndirect
+## IndexedIndirect
 Used only with the X register.
 -Indexed indirect addressing is normally used in conjunction with a table of address held on zero page.
 -The address of the table is taken from the instruction and the X register added to it (with zero page wrap
@@ -61,7 +67,7 @@ the effective address.
 The next memory location in page zero contains the high order byte of the effective address.
 Both memory locations specifying the effective address must be in page zero.
 
-## PostIndexedIndirect
+## IndexedIndirect
 Used only with the Y register
 Indirect indirect addressing is the most common indirection mode used on the 6502. In instruction contains
 the zero page location of the least significant byte of 16 bit address. The Y register is dynamically added to
