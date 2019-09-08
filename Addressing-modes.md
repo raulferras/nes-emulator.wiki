@@ -9,7 +9,8 @@ Following is a description of the 13 different addressing modes existing in this
 - [http://obelisk.me.uk/6502/addressing.html](http://obelisk.me.uk/6502/addressing.html)
 
 **Notes** 
-- I will use the mode names refered in the official datasheet. Some sites use different names for some modes (PreIndexed and PostIndexed for `Indexed Indirect` and `Indirect Indexed` respectivelly), some don't directly describe `Indexed Zero Page X/Y`, ... 
+- I will use the mode names refered in the official datasheet. Some sites use different names for some modes (PreIndexed and PostIndexed for `Indexed Indirect` and `Indirect Indexed` respectivelly)
+- Some sites don't directly describe some X/Y variations, here I explicitly specify them as I think documentation should be very explicit.
 
 ## Accumulator
 This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
