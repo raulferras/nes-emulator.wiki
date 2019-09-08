@@ -1,79 +1,73 @@
 
 
 **Sources**:
-- Official 6502 datasheet
-- Nesdev wiki
+- [Official 6502 datasheet](http://archive.6502.org/datasheets/rockwell_r650x_r651x.pdf)
+- [Nesdev wiki](http://wiki.nesdev.com/w/index.php/CPU_addressing_modes)
 
-// This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
-    Accumulator,
+## Accumulator
+This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
 
-    // The second byte of the instruction contains the operand, with no further memory addressing required.
-    // Immediate addressing allows the programmer to directly specify an 8 bit constant within the instruction.
-    // It is indicated by a '#' symbol followed by an numeric expression.
-    Immediate,
+## Immediate
+The second byte of the instruction contains the operand, with no further memory addressing required.
+Immediate addressing allows the programmer to directly specify an 8 bit constant within the instruction.
+It is indicated by a '#' symbol followed by an numeric expression.
 
-    // Instructions using absolute addressing contain a full 16 bit address to identify the target location.
-    // The second byte of the instruction specified the eight lower bits of the effective address
-    // while the third byte specifies the eight high order bits.
-    Absolute,
+## Absolute
+Instructions using absolute addressing contain a full 16 bit address to identify the target location.
+The second byte of the instruction specified the eight lower bits of the effective address
+while the third byte specifies the eight high order bits.
 
-    // Capable of addressing the first 256 bytes of the CPU's memory map.
-    ZeroPage,
+## ZeroPage
+Capable of addressing the first 256 bytes of the CPU's memory map.
 
-    // ---------------------------
-    // Indexed addressing: use the X or Y register to help determine the address.
+## ZeroPage X/Y
+The effective address is calculated by adding the second byte to the contents of the index register.
+The content of the second byte references a location in page zero. Additionally, no carry is added
+to the high order eight bits of memory and crossing of page boundaries does not occur.
+ 
+## AbsoluteIndexed X/Y
+The effective address is formed by adding the contents of X or Y  to the address contained in the second and
+third bytes of the instruction.
 
-    // The effective address is calculated by adding the second byte to the contents of the index register.
-    // The content of the second byte references a location in page zero. Additionally, no carry is added
-    // to the high order eight bits of memory and crossing of page boundaries does not occur.
-    ZeroPageX,
-    ZeroPageY,
+## Implied
+The address containing the operand is implicitly stated in the operation code of the instruction
 
-    // The effective address is formed by adding the contents of X or Y  to the address contained in the second and
-    // third bytes of the instruction.
-    AbsoluteXIndexed,
-    AbsoluteYIndexed,
+## Relative
+Used only with branch instructions and establishes a destination for the conditional branch.
+The second byte of the instruction is an operand. This operand is an offset which is added to
+he program counter when the counter is set the next instruction.
+The range of the offset is 1 byte signed (-128 to +127)
 
-    // The address containing the operand is implicitly stated in the operation code of the instruction
-    Implied,
+## Indirect
+The instruction contains a 16 bit address which identifies the location of the least significant byte of
+another 16 bit memory address which is the real target of the instruction.  
+The second byte of the instruction contains the low order byte of a memory location.  
+The high order eight bits of that memory location are contained in the third byte of the instruction.  
+The contents of the fully specified memory location are the low order byte of the effective address.  
+The next memory location contains the igh order byte of the effective address which is loaded into the
+sixteen bits of the program counter.
 
-    // Used only with branch instructions and establishes a destination for the conditional branch.
-    // The second byte of the instruction is an operand. This operand is an offset which is added to
-    // the program counter when the counter is set the next instruction.
-    // The range of the offset is 1 byte signed (-128 to +127)/()
-    Relative,
+## PreIndexedIndirect
+Used only with the X register.
+-Indexed indirect addressing is normally used in conjunction with a table of address held on zero page.
+-The address of the table is taken from the instruction and the X register added to it (with zero page wrap
+ around)
+-to give the location of the least significant byte of the target address.
 
-    // The instruction contains a 16 bit address which identifies the location of the least significant byte of
-    // another 16 bit memory address which is the real target of the instruction.
-    // The second byte of the instruction contains the low order byte of a memory location.
-    // The high order eight bits of that memory location are contained in the third byte of the instruction.
-    // The contents of the fully specified memory location are the low order byte of the effective address.
-    // The next memory location contains the igh order byte of the effective address which is loaded into the
-    // sixteen bits of the program counter.
-    Indirect,
+The second byte of the instruction is added to the contents of index register X discarding the carry.
+The result of this addition points to a memory location on page zero which contains the low order byte of
+the effective address.
+The next memory location in page zero contains the high order byte of the effective address.
+Both memory locations specifying the effective address must be in page zero.
 
-    // Used only with the X register.
-    // -Indexed indirect addressing is normally used in conjunction with a table of address held on zero page.
-    // -The address of the table is taken from the instruction and the X register added to it (with zero page wrap
-    // around)
-    // -to give the location of the least significant byte of the target address.
+## PostIndexedIndirect
+Used only with the Y register
+Indirect indirect addressing is the most common indirection mode used on the 6502. In instruction contains
+the zero page location of the least significant byte of 16 bit address. The Y register is dynamically added to
+this value to generated the actual target address for operation.
 
-    // The second byte of the instruction is added to the contents of index register X discarding the carry.
-    // The result of this addition points to a memory location on page zero which contains the low order byte of
-    // the effective address.
-    // The next memory location in page zero contains the high order byte of the effective address.
-    // Both memory locations specifying the effective address must be in page zero.
-    PreIndexedIndirect,
-
-    // Used only with the Y register
-    // Indirect indirect addressing is the most common indirection mode used on the 6502. In instruction contains
-    // the zero page location of the least significant byte of 16 bit address. The Y register is dynamically added to
-    // this value to generated the actual target address for operation.
-
-    // The second byte of the instruction points to a memory location in page zero.
-    // The contents of this memory location are added to the contents of index register Y.
-    // The result is the low order byte of the effective address.
-    // The carry from this addition is added to the contents of the next page zero memory location to form
-    // the high order byte of the effective address.
-    PostIndexedIndirect,
-
+The second byte of the instruction points to a memory location in page zero.  
+The contents of this memory location are added to the contents of index register Y.  
+The result is the low order byte of the effective address.  
+The carry from this addition is added to the contents of the next page zero memory location to form
+the high order byte of the effective address.
