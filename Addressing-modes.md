@@ -13,12 +13,13 @@ Following is a description of the 13 different addressing modes existing in this
 - Some sites don't directly describe some X/Y variations, here I explicitly specify them as I think documentation should be very explicit.
 
 ## Accumulator
-This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator
+This form of addressing is represented with a one byte instruction, IMPLYING an operation on the accumulator register.  
+In other words, operations using this mode will have the accumulator as their source of data.
 
 ## Immediate
-The second byte of the instruction contains the operand, with no further memory addressing required.
+The second byte of the instruction contains the operand, with no further memory addressing required.  
 Immediate addressing allows the programmer to directly specify an 8 bit constant within the instruction.
-It is indicated by a '#' symbol followed by an numeric expression.
+In assembler language it is indicated by a '#' symbol followed by an numeric expression.
 
 ## Absolute
 Instructions using absolute addressing contain a full 16 bit address to identify the target location.
@@ -26,10 +27,12 @@ The second byte of the instruction specified the eight lower bits of the effecti
 while the third byte specifies the eight high order bits.
 
 ## ZeroPage
-Capable of addressing the first 256 bytes of the CPU's memory map.
+Capable of addressing only the first 256 bytes of the CPU's memory map.
+Similar to `Absolute` mode for the first 256 bytes.  
+One big difference is that only one byte is used to specify this address.
 
 ## Indexed ZeroPage X/Y
-The effective address is calculated by adding the second byte to the contents of the index register.
+The effective address is calculated by adding the second byte to the contents of the index register (X or Y).
 The content of the second byte references a location in page zero. Additionally, no carry is added
 to the high order eight bits of memory and crossing of page boundaries does not occur.
  
